@@ -1,0 +1,24 @@
+{
+  "name": "mpanampy-mpitandrina-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mpanampy Mpitandrina AI — Pastoral Assistant AI for the Malagasy Bible (semantic search + intent classification + sermon/toriteny generator), built without any external LLM.",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "setup:voice": "bash scripts/install_voice.sh",
+    "setup:py": ".venv/bin/python -m pip install -r requirements.txt",
+    "train": ".venv/bin/python -m ml.run_all",
+    "backend": ".venv/bin/python -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000",
+    "frontend": "npm --prefix frontend run dev",
+    "frontend:install": "npm --prefix frontend install",
+    "all": "concurrently -k -n backend,frontend -c blue,green \"npm run backend\" \"npm run frontend\"",
+    "dev": "npm run all"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18",
+    "npm": ">=9"
+  }
+}

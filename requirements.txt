@@ -1,0 +1,21 @@
+# ===== Mpanampy Mpitandrina AI — Python dependencies =====
+# Python 3.10+ (tested on 3.12). All offline-capable; no external LLM APIs.
+
+# --- API server ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+
+# --- Core AI / NLP ---
+tokenizers>=0.20,<1.0      # custom Subword/BPE tokenizer (HuggingFace)
+gensim>=4.3,<5.0           # Word2Vec word embeddings (semantic search)
+scikit-learn>=1.4,<2.0     # lightweight intent classifier
+joblib>=1.3,<2.0           # persist the trained classifier
+
+# --- Numerics / data ---
+numpy>=1.26,<2.1
+pandas>=2.1,<3.0
+
+# --- Optional: real Malagasy neural voice (MMS-TTS), CPU PyTorch ---
+# Kept OUT of the base install to stay light. Install separately with:
+#   npm run setup:voice      (torch CPU + transformers + model download ~150 MB)
+# The app runs fine without it (espeak fallback).

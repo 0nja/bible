@@ -1,0 +1,24 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# ---- Node ----
+node_modules/
+frontend/dist/
+npm-debug.log*
+.vite/
+
+# ---- Generated AI artifacts (rebuilt by `npm run train`) ----
+/artifacts/data/
+/artifacts/models/
+
+# ---- Editors / OS ----
+.DS_Store
+.idea/
+.vscode/
+*.local
