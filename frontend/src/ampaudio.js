@@ -236,3 +236,30 @@ export function stop() {
   }
   speechStop()
 }
+
+// Play a recorded audio Blob through the amplifier effects chain.
+export async function playBlob(blob, settings = {}) {
+  if (!isAudioSupported() || !blob) return false
+  stop()
+  ensure()
+  try {
+    await ctx.resume()
+  } catch {
+    /* ignore */
+  }
+  applySettings(settings)
+  const token = ++playToken
+  const audioBuffer = await ctx.decodeAudioData(await blob.arrayBuffer())
+  if (token !== playToken) return false
+  const src = ctx.createBufferSource()
+  src.buffer = audioBuffer
+  src.playbackRate.value = settings.speed ?? 1
+  currentSource = src
+  _playing = true
+  src.connect(nodes.input)
+  src.onended = () => {
+    if (token === playToken) _playing = false
+  }
+  src.start()
+  return true
+}

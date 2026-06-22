@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPlay, faStop, faCircleExclamation, faRotateLeft } from '@fortawesome/free-solid-svg-icons'
 import Knob from './Knob.jsx'
+import Recorder from './Recorder.jsx'
 import { read, stop } from '../ampaudio.js'
 
 const SAMPLE = 'Ry havana malala, ity ny feon’ny mpitandrina. Andriamanitra tia anao, mahereza.'
@@ -99,6 +100,8 @@ export default function VoicePanel({ voices, settings, onChange, ttsAvailable, d
           </span>
         )}
       </div>
+
+      <Recorder settings={settings} />
     </div>
   )
 }
